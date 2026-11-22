@@ -383,7 +383,7 @@
 
   function pageHref(p) {
     var inProjects = /\/projects\/[^/]*$/.test(location.pathname);
-    return (inProjects ? '' : 'projects/') + p.slug + '.html';
+    return (inProjects ? '' : 'projects/') + p.slug;
   }
   function kindLabel(p) { return p.kind === 'client' ? T().clientWork : T().oss; }
 

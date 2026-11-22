@@ -354,13 +354,13 @@
     var prefix = isProject ? '../' : '';
     $$('.nv a, .mnav a').forEach(function (link) {
       var p = link.getAttribute('data-p');
-      if (p === 'home') link.setAttribute('href', prefix + 'index.html');
-      else if (p === 'work') link.setAttribute('href', prefix + 'work.html');
-      else if (p === 'about') link.setAttribute('href', prefix + 'about.html');
-      else if (p === 'contact') link.setAttribute('href', prefix + 'contact.html');
+      if (p === 'home') link.setAttribute('href', (prefix || './'));
+      else if (p === 'work') link.setAttribute('href', prefix + 'work');
+      else if (p === 'about') link.setAttribute('href', prefix + 'about');
+      else if (p === 'contact') link.setAttribute('href', prefix + 'contact');
     });
     var brand = $('.brand');
-    if (brand) brand.setAttribute('href', prefix + 'index.html');
+    if (brand) brand.setAttribute('href', (prefix || './'));
 
     // Update title
     D.title = doc.title || D.title;
