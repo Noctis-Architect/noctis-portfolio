@@ -339,7 +339,7 @@
     window.scrollTo(0, 0);
 
     // Update primary nav and mobile nav active states (a project lives under Work, a post under Blog)
-    var section = page === 'project' ? 'work' : page === 'post' ? 'blog' : page;
+    var section = page === 'project' ? 'work' : page === 'post' ? 'blog' : page === 'engine' ? 'services' : page;
     $$('.nv a, .mnav a').forEach(function (link) {
       var p = link.getAttribute('data-p');
       if (p === section) {

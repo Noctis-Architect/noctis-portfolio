@@ -103,6 +103,14 @@
     }
   });
 
+  /* ---------------------------------------------------------------- engine demo: shape switcher */
+  D.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-shape]');
+    if (!b || !window.NXScene || !window.NXScene.shape) return;
+    if (!window.NXScene.shape(b.getAttribute('data-shape'))) return;
+    $$('[data-shape]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  });
+
   /* ---------------------------------------------------------------- (re)apply */
   function enhance() { tick(); chips(); }
   enhance();

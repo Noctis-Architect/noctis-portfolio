@@ -120,6 +120,36 @@
     return normalise(segs);
   }
 
+  /* spur gear on a shaft: toothed outline on both faces, a hub ring with spokes,
+     and the axle running through it */
+  function geoGear(teeth) {
+    var segs = [], h = 0.22, ro = 1, rr = 0.84, rh = 0.42, ra = 0.16, i, k;
+    var prof = [];
+    for (i = 0; i < teeth; i++) {
+      var a0 = i / teeth * TAU, st = TAU / teeth;
+      prof.push([rr, a0], [ro, a0 + st * 0.18], [ro, a0 + st * 0.48], [rr, a0 + st * 0.66]);
+    }
+    var pt = function (r, a, z) { return [r * Math.cos(a), r * Math.sin(a), z]; };
+    var ring = function (r, z, n) {
+      for (k = 0; k < n; k++) segs.push(pt(r, k / n * TAU, z).concat(pt(r, (k + 1) / n * TAU, z)));
+    };
+    for (i = 0; i < prof.length; i++) {
+      var A = prof[i], B = prof[(i + 1) % prof.length];
+      [-h, h].forEach(function (z) { segs.push(pt(A[0], A[1], z).concat(pt(B[0], B[1], z))); });
+      segs.push(pt(A[0], A[1], -h).concat(pt(A[0], A[1], h)));
+    }
+    [-h, h].forEach(function (z) {
+      ring(rh, z, 36);
+      ring(ra + 0.04, z, 20);
+      for (k = 0; k < 6; k++) { var a = k / 6 * TAU; segs.push(pt(rh, a, z).concat(pt(rr * 0.97, a, z))); }
+    });
+    for (k = 0; k < 12; k++) { var b = k / 12 * TAU; segs.push(pt(rh, b, -h).concat(pt(rh, b, h))); }
+    var L = 0.95;
+    ring(ra, -L, 16); ring(ra, L, 16);
+    for (k = 0; k < 8; k++) { var c = k / 8 * TAU; segs.push(pt(ra, c, -L).concat(pt(ra, c, L))); }
+    return normalise(segs);
+  }
+
   /* ----------------------------------------------------------------- matrices (column-major) */
   function mul(a, b) {
     var o = new Float32Array(16);
@@ -170,7 +200,21 @@
     work:    { geo: function () { return geoKnot(2, 3, 0.34, 130, 9); }, side: 1, spin: [-0.14, 0.09], hero: { x: 0.62, y: 0.34, s: 0.28, a: 0.60 } },
     about:   { geo: function () { return geoCube(5); },  side:  1, spin: [0.12, 0.07], hero: { x: 0.52, y: 0.16, s: 0.34, a: 0.92 } },
     contact: { geo: geoOctahedron,          side: -1, spin: [-0.12, 0.08], hero: { x: 0.60, y: 0.22, s: 0.38, a: 0.95 } },
-    project: { geo: function () { return geoKnot(2, 3, 0.34, 130, 9); }, side: -1, spin: [-0.14, 0.09], hero: { x: 0.60, y: 0.24, s: 0.40, a: 0.95 } }
+    project: { geo: function () { return geoKnot(2, 3, 0.34, 130, 9); }, side: -1, spin: [-0.14, 0.09], hero: { x: 0.60, y: 0.24, s: 0.40, a: 0.95 } },
+    /* services and blog start already parked at the edge, dimmed, so they never sit over the content */
+    services: { geo: geoIcosphere,          side:  1, spin: [0.12, 0.08], hero: { x: 1.00, y: 0.10, s: 0.62, a: 0.24 }, parked: true },
+    blog:     { geo: geoOctahedron,         side:  1, spin: [-0.12, 0.08], hero: { x: 1.00, y: 0.10, s: 0.62, a: 0.24 }, parked: true },
+    post:     { geo: geoOctahedron,         side:  1, spin: [-0.12, 0.08], hero: { x: 1.00, y: 0.10, s: 0.62, a: 0.24 }, parked: true },
+    /* the engine demo page: the solid is the subject, so it gets the hero space */
+    engine:   { geo: function () { return geoGear(18); }, side: 1, spin: [0.16, 0.11], hero: { x: 0.52, y: 0.02, s: 0.62, a: 1 } }
+  };
+  /* shapes the engine demo page can switch between */
+  var SHAPES = {
+    gear: function () { return geoGear(18); },
+    sphere: geoIcosphere,
+    knot: function () { return geoKnot(2, 3, 0.34, 130, 9); },
+    cube: function () { return geoCube(5); },
+    octahedron: geoOctahedron
   };
   /* x = 1 means the centre sits exactly on the screen edge → half of the solid stays visible
      the resting opacity comes from CSS (--gl-rest) so it can differ per theme */
@@ -304,7 +348,7 @@
     if (narrow) {
       /* Dense pages have no spare space under the intro. Keep their solid out of
          the way at rest and let it fade in along its edge once the page scrolls. */
-      if (page === 'work' || page === 'project') {
+      if (page === 'work' || page === 'project' || page === 'services' || page === 'blog' || page === 'post') {
         return { x: 0, y: 0.1, s: 0.5, a: 0 };
       }
       var zt = zone ? zone.top : Hh * 0.6, zb = zone ? zone.bot : Hh * 0.88, zh = Math.max(130, zb - zt);
@@ -377,7 +421,7 @@
     var maxX = Math.max(0, (vwW / 2 - projRad - vwW * margin) / (vwW / 2));
     if (page === 'about') maxX = Math.max(maxX, 0.52);
     if (page === 'work') maxX = Math.max(maxX, 0.62);
-    heroX = clamp(heroX, -maxX, maxX);
+    if (!cfg.parked) heroX = clamp(heroX, -maxX, maxX);   // parked pages rest half off the edge on purpose
     var px = lerp(heroX, targetEdge * E.x, kk);
     var py = lerp(hero.y, E.y, kk);
     px = lerp(px, 0, Math.min(1, dv * 0.7)); py = lerp(py, 0, Math.min(1, dv * 0.7));   // dives aim at the centre of the screen
@@ -462,6 +506,15 @@
       if (!ms) { dv = to; dvDur = 0; }
     },
     getPage: function () { return page; },
+    /* swap the solid without touching the page layout (engine demo) */
+    shape: function (key) {
+      if (!gl || !SHAPES[key]) return false;
+      if (solid) { gl.deleteBuffer(solid.vbo); gl.deleteBuffer(solid.ibo); }
+      solid = buildMesh(SHAPES[key]());
+      mesh.S = solid;
+      poke();
+      return true;
+    },
     setPage: function (p) {
       var next = PAGES[p] ? p : 'home';
       page = next;
