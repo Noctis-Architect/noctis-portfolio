@@ -7,7 +7,7 @@
 /* ---------- design tokens (registered so theme changes can animate) ---------- */
 @property --bg  { syntax: "<color>"; inherits: true; initial-value: #0d0e11; }
 @property --fg  { syntax: "<color>"; inherits: true; initial-value: #ece8df; }
-@property --mu  { syntax: "<color>"; inherits: true; initial-value: #8d8a80; }
+@property --mu  { syntax: "<color>"; inherits: true; initial-value: #c2bdb1; }
 @property --ln  { syntax: "<color>"; inherits: true; initial-value: #2b2c2e; }
 @property --acc { syntax: "<color>"; inherits: true; initial-value: #c8f23a; }
 @property --oa  { syntax: "<color>"; inherits: true; initial-value: #0d0e11; }   /* text on top of --acc */
@@ -15,7 +15,7 @@
 @property --gl-dust  { syntax: "<color>"; inherits: true; initial-value: #ece8df; }
 
 :root {
-  --bg: #0d0e11; --fg: #ece8df; --mu: #8d8a80; --ln: #2b2c2e; --acc: #c8f23a; --oa: #0d0e11;
+  --bg: #0d0e11; --fg: #ece8df; --mu: #c2bdb1; --ln: #2b2c2e; --acc: #c8f23a; --oa: #0d0e11;
   /* 3D scene: the solid, its dust, line weight, opacity gain and resting alpha */
   --gl-solid: #c8f23a; --gl-dust: #ece8df;
   --gl-line: 1; --gl-gain: 1; --gl-rest: .07; --gl-dust-a: .55;
@@ -32,7 +32,7 @@
   transition: --bg .9s ease, --fg .9s ease, --mu .9s ease, --ln .9s ease, --acc .9s ease, --oa .9s ease, --gl-solid .9s ease, --gl-dust .9s ease;
 }
 :root[data-theme="light"] {
-  --bg: #f4f4f1; --fg: #161917; --mu: #474c4a; --ln: #d0d2cd; --acc: #0e5a52; --oa: #f7fbfa;
+  --bg: #f4f4f1; --fg: #161917; --mu: #333836; --ln: #d0d2cd; --acc: #0e5a52; --oa: #f7fbfa;
   /* deep teal wireframe on neutral paper: present, but softer than the dark theme's lime */
   --gl-solid: #17695f; --gl-dust: #5c6663;
   --gl-line: 1.28; --gl-gain: 1.02; --gl-rest: .14; --gl-dust-a: .24;
@@ -134,7 +134,7 @@ img, svg { max-width: 100%; }
   transition: transform .58s var(--e-out), width .58s var(--e-out), height .58s var(--e-out);
   will-change: transform, width, height;
 }
-.nv a, .mnav a { position: relative; z-index: 1; color: var(--mu); text-decoration: none; transition: color .45s var(--e-out); }
+.nv a, .mnav a { position: relative; z-index: 1; color: var(--mu); text-decoration: none; transition: color .18s ease; }
 .nv a {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   height: 34px; padding: 0 16px; border-radius: 99px;
@@ -730,7 +730,7 @@ html.intro-out .iv-axis { animation: iv-axis-out .5s ease forwards; }
 }
 .ftin h4 { margin: 0 0 12px; font: 500 10.5px var(--f-mono); color: var(--mu); letter-spacing: .12em; text-transform: uppercase; }
 :lang(fa) .ftin h4 { font-family: var(--f-fa); letter-spacing: 0; text-transform: none; font-size: 12px; }
-.ftin a { display: block; color: var(--fg); text-decoration: none; font-size: 14px; padding: 4px 0; opacity: .8; transition: opacity .3s, color .3s; }
+.ftin a { display: block; color: var(--fg); text-decoration: none; font-size: 14px; padding: 4px 0; opacity: .92; transition: opacity .3s, color .3s; }
 .ftin a:hover { opacity: 1; color: var(--acc); }
 .ftin .fbrand b { display: block; font: 400 26px/1.2 var(--f-serif); margin-bottom: 8px; }
 .ftin .fbrand p { margin: 0; color: var(--mu); font-size: 14px; max-width: 34ch; }
@@ -1488,14 +1488,6 @@ body[data-page="about"] .sec { padding-bottom: clamp(60px, 10vh, 110px); }
 .seo-grid p { margin: 0 0 12px; color: var(--mu); font-size: 14.5px; line-height: 1.8; }
 
 /* ---------- engine demo ---------- */
-.shapes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
-.shapes button {
-  padding: 9px 15px; border: 1px solid var(--ln); border-radius: 99px; background: transparent;
-  color: var(--mu); font: 500 13px/1 var(--f-sans); cursor: pointer; transition: color .3s, border-color .3s, background .3s;
-}
-:lang(fa) .shapes button { font-family: var(--f-fa); }
-.shapes button:hover { color: var(--fg); border-color: var(--fg); }
-.shapes button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 .engine-copy { max-width: 64ch; color: var(--mu); line-height: 1.8; margin-top: 18px; }
 .engine-feats { margin-top: 40px; }
 .engine-feats h3 { color: var(--acc); font-size: 15px; }
@@ -1524,4 +1516,32 @@ body[data-page="post"] .intro h1 { max-width: 22ch; font-size: clamp(34px, 4.4vw
 }
 @media (max-width: 720px) {
   .svc { grid-template-columns: 1fr; }
+}
+
+/* ---------- engine page: the Z24 demo ---------- */
+.engine-demo { padding-top: 24px; }
+.z24 {
+  position: relative; height: min(82vh, 760px); border: 1px solid var(--ln); border-radius: 16px; overflow: hidden;
+  background: color-mix(in srgb, var(--fg) 4%, var(--bg));
+  box-shadow: 0 30px 80px -40px color-mix(in srgb, #000 70%, transparent);
+}
+.z24 iframe { display: block; width: 100%; height: 100%; border: 0; }
+.engine-demo .more { margin-top: 18px; }
+@media (max-width: 720px) { .z24 { height: 78svh; border-radius: 12px; } }
+
+/* ---------- home work strip on phones: next card peeks in, dots under it ---------- */
+.sites-dots { display: none; }
+@media (max-width: 720px) {
+  .home-work .site { flex: 0 0 80%; }
+  /* cards beyond the edge never intersect the page viewport, so reveal them with the strip */
+  .js .home-work .sites:has(.site.in) .site.r { opacity: 1; filter: none; transform: none; }
+  .home-work .sites { scrollbar-width: none; }
+  .home-work .sites::-webkit-scrollbar { display: none; }
+  .sites-dots { display: flex; justify-content: center; gap: 8px; margin-top: 2px; }
+  .sites-dots button {
+    width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; cursor: pointer;
+    background: color-mix(in srgb, var(--fg) 25%, transparent);
+    transition: width .35s var(--e-out), background .35s;
+  }
+  .sites-dots button.on { width: 24px; background: var(--acc); }
 }

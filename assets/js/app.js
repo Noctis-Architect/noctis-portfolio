@@ -583,6 +583,16 @@
       link.classList.toggle('nx-ink', link === active);
     });
   }
+  /* ink whichever link the moving pill mostly covers, frame by frame */
+  function inkByPill(nav, pill) {
+    var pr = pill.getBoundingClientRect(), best = null, bestO = 0.5;
+    $$('a', nav).forEach(function (l) {
+      var r = l.getBoundingClientRect();
+      var o = r.width ? Math.max(0, Math.min(pr.right, r.right) - Math.max(pr.left, r.left)) / r.width : 0;
+      if (o > bestO) { bestO = o; best = l; }
+    });
+    $$('a', nav).forEach(function (l) { l.classList.toggle('nx-ink', l === best); });
+  }
   function initNavPill(instant) {
     if (reduce.matches) return;
     $$('.nv, .mnav').forEach(function (nav) {
@@ -609,11 +619,12 @@
       $$('a', nav).forEach(function (x) { x.classList.remove('nx-to', 'nx-go', 'nx-on', 'nx-rev'); });
       if (fromEl && fromEl !== a) fromEl.removeAttribute('aria-current');
       placeNavPill(pill, navMetrics(nav, fromEl || a), true);
-      syncNavInk(nav);
+      inkByPill(nav, pill);
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           placeNavPill(pill, navMetrics(nav, a), false);
           var inked = false;
+          (function follow() { if (inked) return; inkByPill(nav, pill); requestAnimationFrame(follow); })();
           var inkTarget = function () {
             if (inked) return;
             inked = true;

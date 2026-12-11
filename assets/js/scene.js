@@ -205,8 +205,8 @@
     services: { geo: geoIcosphere,          side:  1, spin: [0.12, 0.08], hero: { x: 1.00, y: 0.10, s: 0.62, a: 0.24 }, parked: true },
     blog:     { geo: geoOctahedron,         side:  1, spin: [-0.12, 0.08], hero: { x: 1.00, y: 0.10, s: 0.62, a: 0.24 }, parked: true },
     post:     { geo: geoOctahedron,         side:  1, spin: [-0.12, 0.08], hero: { x: 1.00, y: 0.10, s: 0.62, a: 0.24 }, parked: true },
-    /* the engine demo page: the solid is the subject, so it gets the hero space */
-    engine:   { geo: function () { return geoGear(18); }, side: 1, spin: [0.16, 0.11], hero: { x: 0.52, y: 0.02, s: 0.62, a: 1 } }
+    /* the engine demo page: the Z24 model is the subject, the solid stays out of the way */
+    engine:   { geo: function () { return geoGear(18); }, side: 1, spin: [0.16, 0.11], parked: true, hero: { x: 1, y: 0.10, s: 0.62, a: 0.24 } }
   };
   /* shapes the engine demo page can switch between */
   var SHAPES = {

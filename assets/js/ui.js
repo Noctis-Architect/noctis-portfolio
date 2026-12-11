@@ -103,16 +103,53 @@
     }
   });
 
-  /* ---------------------------------------------------------------- engine demo: shape switcher */
-  D.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-shape]');
-    if (!b || !window.NXScene || !window.NXScene.shape) return;
-    if (!window.NXScene.shape(b.getAttribute('data-shape'))) return;
-    $$('[data-shape]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-  });
+  /* ---------------------------------------------------------------- engine demo: frame follows the site theme */
+  function theme() { return H.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function frames() {
+    $$('iframe[data-sync-theme]').forEach(function (f) {
+      if (!f._themed) {
+        f._themed = true;
+        f.src = f.getAttribute('src').split('?')[0] + '?theme=' + theme();
+        f.addEventListener('load', frames);
+      }
+      try { f.contentDocument.documentElement.setAttribute('data-theme', theme()); } catch (e) {}
+    });
+  }
+  if (window.MutationObserver) new MutationObserver(frames).observe(H, { attributes: true, attributeFilter: ['data-theme'] });
+
+  /* ---------------------------------------------------------------- home work strip: dots so it reads as swipeable on phones */
+  function siteDots() {
+    $$('.home-work .sites').forEach(function (box) {
+      if (box._dots) return;
+      var items = $$('.site', box);
+      if (items.length < 2) return;
+      var dots = D.createElement('div');
+      dots.className = 'sites-dots';
+      dots.setAttribute('aria-hidden', 'true');
+      var btns = items.map(function (it) {
+        var b = D.createElement('button');
+        b.type = 'button'; b.tabIndex = -1;
+        b.addEventListener('click', function () { it.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'nearest', inline: 'start' }); });
+        dots.appendChild(b);
+        return b;
+      });
+      btns[0].classList.add('on');
+      box.parentNode.insertBefore(dots, box.nextSibling);
+      box._dots = dots;
+      if (!window.IntersectionObserver) return;
+      var io = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) {
+          if (en.intersectionRatio < 0.6) return;
+          var i = items.indexOf(en.target);
+          btns.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+        });
+      }, { root: box, threshold: [0.6] });
+      items.forEach(function (it) { io.observe(it); });
+    });
+  }
 
   /* ---------------------------------------------------------------- (re)apply */
-  function enhance() { tick(); chips(); }
+  function enhance() { tick(); chips(); frames(); siteDots(); }
   enhance();
   var main = D.getElementById('main');
   if (main && window.MutationObserver) {
