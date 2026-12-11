@@ -4,7 +4,7 @@ Static, bilingual (EN/FA) portfolio. No build step, no dependencies.
 
 ```
 index.html  work.html  services.html  blog.html  about.html  contact.html
-projects/            one page per project (12)
+projects/            one page per project (11)
 posts/               one page per blog post (_template.html to copy)
 assets/
   css/style.css      all styles (colours at the top, in :root)
