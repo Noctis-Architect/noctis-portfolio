@@ -266,7 +266,7 @@
     return JSON.stringify({
       languages: ['Python', 'PHP', 'Dart'],
       platforms: ['FastAPI', 'WordPress', 'WooCommerce', 'Flutter', 'Telegram Bot API'],
-      tools: ['Docker', 'MySQL', 'Git', 'Linux'],
+      tools: ['Kali Linux', 'Burp Suite', 'Docker', 'MySQL', 'Git'],
       currently: 'LLM agents · WordPress tooling'
     }, null, 2);
   }
