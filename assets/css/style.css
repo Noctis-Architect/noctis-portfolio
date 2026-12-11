@@ -58,6 +58,8 @@ html.tt { transition: none !important; }                /* no colour tween while
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--ln) var(--bg); overflow-x: clip; }
+/* pages ship hidden (inline <style> in <head>) so nothing paints before this sheet applies */
+body { visibility: visible; }
 body {
   margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
   font: 400 17px/1.7 var(--f-sans); overflow-x: clip;
