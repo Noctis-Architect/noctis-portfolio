@@ -79,6 +79,41 @@
   window.addEventListener('scroll', function () { if (on && cur && !cur.matches(':hover')) hide(); }, { passive: true });
   D.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[data-p]')) hide(); });
 
+  /* ---------------------------------------------------------------- Apple-only contact rows */
+  if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
+    D.querySelectorAll('[data-apple]').forEach(function (el) { el.hidden = false; });
+  }
+
+  /* ---------------------------------------------------------------- save contact (vCard) */
+  D.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-vcard]');
+    if (!b) return;
+    var site = location.origin + location.pathname.replace(/[^/]*$/, '');
+    var v = [
+      'BEGIN:VCARD', 'VERSION:3.0',
+      'N:Architect;Noctis;;;', 'FN:Noctis Architect',
+      'ORG:Noctis Architect', 'TITLE:Programmer & Web Developer',
+      'TEL;TYPE=CELL,VOICE,pref:+989304900656',
+      'item1.TEL:+447769589101', 'item1.X-ABLabel:WhatsApp / iMessage',
+      'EMAIL;TYPE=INTERNET:emroozisajjad68@gmail.com',
+      'URL:' + site,
+      'X-SOCIALPROFILE;TYPE=telegram:https://t.me/mr_noctis',
+      'X-SOCIALPROFILE;TYPE=github:https://github.com/Noctis-Architect',
+      'X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/nocarch',
+      'END:VCARD'
+    ].join('\r\n');
+    var a = D.createElement('a');
+    a.href = URL.createObjectURL(new Blob([v], { type: 'text/vcard' }));
+    a.download = 'Noctis-Architect.vcf';
+    D.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    var lbl = b.querySelector('[data-i]');
+    b.classList.add('ok');
+    if (lbl) lbl.textContent = t('c_saved');
+    clearTimeout(b._t);
+    b._t = setTimeout(function () { b.classList.remove('ok'); if (lbl) lbl.textContent = t('c_save'); }, 2600);
+  });
+
   /* ---------------------------------------------------------------- copy brief */
   D.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-copy-brief]');

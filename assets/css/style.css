@@ -705,6 +705,21 @@ html.intro-out .iv-axis { animation: iv-axis-out .5s ease forwards; }
 .lk:hover .lk-a, .lk:focus-visible .lk-a { color: var(--oa); transform: translate(2px, -2px); }
 [dir="rtl"] .lk:hover .lk-a, [dir="rtl"] .lk:focus-visible .lk-a { transform: scaleX(-1) translate(2px, -2px); }
 
+/* contact groups: direct ways, then channels */
+.lt-g { display: flex; align-items: center; gap: 14px; margin: 40px 0 0; font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mu); }
+:lang(fa) .lt-g { font: 600 13px/1.4 var(--f-fa); letter-spacing: 0; }
+.lt-g::before, .lt-g::after { content: ""; flex: 1; height: 1px; background: var(--ln); }
+.lt-g + .ltl { margin-top: 18px; }
+.lt-save {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; margin-top: 14px;
+  border: 1px dashed color-mix(in srgb, var(--acc) 60%, transparent); border-radius: 999px; background: none;
+  color: var(--acc); font: 600 15px/1 var(--f-sans); cursor: pointer;
+  transition: background .35s, color .35s, border-color .35s, transform .45s var(--e-out);
+}
+:lang(fa) .lt-save { font-family: var(--f-fa); }
+.lt-save svg { width: 19px; height: 19px; flex: none; }
+.lt-save:hover, .lt-save:focus-visible, .lt-save.ok { background: var(--acc); border-color: var(--acc); border-style: solid; color: var(--oa); transform: translateY(-2px); }
+
 /* contact brief */
 .contact-send { padding-top: clamp(48px, 9vh, 90px); }
 .send-head { max-width: 56ch; margin-bottom: 34px; }
@@ -1712,3 +1727,27 @@ body[data-page="post"] .intro h1 { max-width: 22ch; font-size: clamp(34px, 4.4vw
 }
 /* footer: four columns now */
 @media (min-width: 721px) { .ftin { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, .8fr)); } }
+
+/* ---------- contact page: softer motion ---------- */
+body[data-page="contact"] .r {
+  filter: blur(3px); transform: translateY(8px);
+  transition: opacity 1.2s cubic-bezier(.22, 1, .36, 1), filter 1.2s cubic-bezier(.22, 1, .36, 1), transform 1.2s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+body[data-page="contact"] .r.in { opacity: 1; filter: none; transform: none; }
+body[data-page="contact"] .lk {
+  transition: border-color .6s ease, background-color .6s ease, color .5s ease, transform .8s cubic-bezier(.22, 1, .36, 1);
+}
+body[data-page="contact"] .lt-save {
+  transition: border-color .6s ease, background-color .6s ease, color .5s ease,
+    opacity 1.2s cubic-bezier(.22, 1, .36, 1), filter 1.2s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1);
+}
+body[data-page="contact"] .lk-i, body[data-page="contact"] .lk-t small { transition: color .5s ease; }
+body[data-page="contact"] .lk-a { transition: color .5s ease, transform .8s cubic-bezier(.22, 1, .36, 1); }
+body[data-page="contact"] .lk:hover, body[data-page="contact"] .lk:focus-visible,
+body[data-page="contact"] .lt-save:hover, body[data-page="contact"] .lt-save:focus-visible { transform: translateY(-1px); }
+body[data-page="contact"] .send li { transition: background-color .6s ease, border-color .6s ease, padding .8s cubic-bezier(.22, 1, .36, 1), transform .9s cubic-bezier(.22, 1, .36, 1); }
+body[data-page="contact"] .btn::before { transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="contact"] .r { opacity: 1 !important; filter: none !important; transform: none !important; }
+}
