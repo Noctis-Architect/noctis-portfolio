@@ -339,7 +339,7 @@
     window.scrollTo(0, 0);
 
     // Update primary nav and mobile nav active states (a project lives under Work, a post under Blog)
-    var section = page === 'project' ? 'work' : page === 'post' ? 'blog' : page === 'engine' ? 'services' : page;
+    var section = page === 'project' ? 'work' : page === 'post' ? 'blog' : ['services', 'engine', 'website-design', 'app-development', '3d-product-visualization'].indexOf(page) > 0 ? 'services' : page;
     $$('.nv a, .mnav a').forEach(function (link) {
       var p = link.getAttribute('data-p');
       if (p === section) {
@@ -352,15 +352,17 @@
 
     // Update relative hrefs on header links if navigating between root and projects/
     var prefix = (page === 'project' || page === 'post') ? '../' : '';
-    $$('.nv a, .mnav a').forEach(function (link) {
+    $$('.nv a, .mnav a, .ft a[data-p]').forEach(function (link) {
       var p = link.getAttribute('data-p');
       link.setAttribute('href', p === 'home' ? (prefix || './') : prefix + p);
     });
     var brand = $('.brand');
     if (brand) brand.setAttribute('href', (prefix || './'));
 
-    // Update title
+    // Update title and canonical URL
     D.title = doc.title || D.title;
+    var cNew = doc.querySelector('link[rel="canonical"]'), cOld = $('link[rel="canonical"]'), oOld = $('meta[property="og:url"]');
+    if (cNew && cOld) { cOld.setAttribute('href', cNew.getAttribute('href')); if (oOld) oOld.setAttribute('content', cNew.getAttribute('href')); }
 
     // Apply translations
     applyText(false);

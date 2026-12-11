@@ -10,6 +10,8 @@
 <meta property="og:site_name" content="Noctis Architect">
 <meta property="og:title" content="Nissan Z24 Engine 3D Model for Educational and Mechanical Websites — Noctis Architect">
 <meta property="og:description" content="An interactive 3D model of the Nissan Z24 engine: step-by-step disassembly, exploded view and specs for every part. Built for educational and mechanical websites.">
+<link rel="canonical" href="https://noctis-architect.github.io/noctis-portfolio/engine">
+<meta property="og:url" content="https://noctis-architect.github.io/noctis-portfolio/engine">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>
 (function () {
@@ -91,18 +93,32 @@
 <main id="main" tabindex="-1">
 <section class="intro" data-anchor>
   <div class="ib">
-    <a class="back r" href="services" data-p="services"><i>←</i><span data-i="en_back">All services</span></a>
+    <a class="back r" href="3d-product-visualization" data-p="3d-product-visualization"><i>←</i><span data-i="en_back">3D product visualization</span></a>
     <h1 class="hd" data-i="en_h">Nissan Z24 engine in 3D</h1>
-    <p class="lead r mu" data-i="en_lead">A real engine you can take apart right in the browser. Scroll inside it to open it up, drag to spin it, and point at any part to see what it is.</p>
+    <p class="lead r mu" data-i="en_lead">A real engine you can take apart right in the browser. Open it up with the buttons or the slider, drag to spin it, and point at any part to see what it is.</p>
   </div>
 </section>
 <section class="sec engine-demo" data-anchor>
-  <div class="z24 r"><iframe src="demos/z24-engine?embed" title="Nissan Z24 engine, interactive 3D model" loading="lazy" data-sync-theme></iframe></div>
+  <div class="z24 r" data-z24>
+    <div class="z24-stage">
+      <canvas class="z24-gl" aria-label="Nissan Z24 engine, interactive 3D model"></canvas>
+      <div class="z24-progress"></div>
+      <div class="z24-tip" hidden></div>
+      <nav class="z24-rail" aria-label="Stages"><button type="button" data-z-t="0" aria-current="true"><span data-i="z_s0">Assembled</span></button><button type="button" data-z-t="0.26"><span data-i="z_s1">External parts</span></button><button type="button" data-z-t="0.5"><span data-i="z_s2">Cylinder head</span></button><button type="button" data-z-t="0.76"><span data-i="z_s3">Inside the block</span></button><button type="button" data-z-t="1"><span data-i="z_s4">Fully exploded</span></button></nav>
+      <div class="z24-zoom" role="group" aria-label="Zoom"><button type="button" class="z24-zb" data-z="in" aria-label="Zoom in">+</button><input type="range" data-z="zoom" min="60" max="260" step="1" value="100" aria-label="Zoom"><button type="button" class="z24-zb" data-z="out" aria-label="Zoom out">−</button><span class="z24-zval">100%</span><button type="button" class="z24-fit" data-z="fit"><span data-i="z_fit">Whole engine</span></button></div>
+      <div class="z24-tools"><div class="z24-seg" role="group" aria-label="Colours"><button type="button" data-z-mode="real" aria-pressed="true"><span data-i="z_real">Factory colours</span></button><button type="button" data-z-mode="edu" aria-pressed="false"><span data-i="z_edu">Study colours</span></button></div><button type="button" class="z24-tool" data-z="run" aria-pressed="false"><span data-i="z_run">Turn crankshaft</span></button><button type="button" class="z24-tool" data-z="xray" aria-pressed="false"><span data-i="z_xray">X-ray view</span></button></div>
+      <div class="z24-load" role="status" aria-live="polite"><div class="z24-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="z24-ring-p" cx="60" cy="60" r="52" pathLength="100"/></svg><b class="z24-pct">0%</b></div><p class="z24-lt" data-i="z_loading">Loading the engine…</p><p class="z24-bytes">&nbsp;</p></div>
+    </div>
+    <div class="z24-under">
+      <label class="z24-ex"><span data-i="z_explode">Take it apart</span><input type="range" data-z="explode" min="0" max="100" value="0"></label>
+      <div class="z24-part"><p class="z24-hint" data-i="z_pick">Point at a part, or tap it, to see what it is.</p><div class="z24-pbody"><h3><span class="z24-pn"></span><small class="z24-pe"></small></h3><p class="z24-pd"></p><dl class="z24-ps"></dl></div></div>
+    </div>
+  </div>
   <a class="more r" href="demos/z24-engine" target="_blank" rel="noopener"><span data-i="en_full">Open full screen</span><i aria-hidden="true">↗</i></a>
 </section>
 <section class="sec engine-info" data-anchor>
   <div class="engine-info-g">
-    <div class="r"><h2 class="hd" data-i="en_stages_h">What you see as you scroll</h2><div data-i="en_stages"><ol class="stages"><li><b>Assembled</b><span>A 2.4-litre inline four with a single overhead camshaft (SOHC) and 8 valves, the same engine that runs in the Zamyad Nissan pickup.</span></li><li><b>External parts</b><span>Throttle body, fuel rail and injectors, intake and exhaust manifolds, ignition coil, spark plug wires and plugs, alternator and the other parts that come off without opening the engine.</span></li><li><b>Cylinder head and valves</b><span>The valve cover comes off, then the camshaft, rocker arms, valves, cylinder head and head gasket. The camshaft is chain-driven and turns once for every two turns of the crankshaft.</span></li><li><b>Inside the block</b><span>Pistons go up, connecting rods come apart, and the crankshaft, oil pan and flywheel move down and back. Firing order 1-3-4-2, 96 mm stroke.</span></li><li><b>Fully exploded</b><span>Point at any part to see its details. The “turn crankshaft” button shows the pistons moving.</span></li></ol></div></div>
+    <div class="r"><h2 class="hd" data-i="en_stages_h">What each stage shows</h2><div data-i="en_stages"><ol class="stages"><li><b>Assembled</b><span>A 2.4-litre inline four with a single overhead camshaft (SOHC) and 8 valves, the same engine that runs in the Zamyad Nissan pickup.</span></li><li><b>External parts</b><span>Throttle body, fuel rail and injectors, intake and exhaust manifolds, ignition coil, spark plug wires and plugs, alternator and the other parts that come off without opening the engine.</span></li><li><b>Cylinder head and valves</b><span>The valve cover comes off, then the camshaft, rocker arms, valves, cylinder head and head gasket. The camshaft is chain-driven and turns once for every two turns of the crankshaft.</span></li><li><b>Inside the block</b><span>Pistons go up, connecting rods come apart, and the crankshaft, oil pan and flywheel move down and back. Firing order 1-3-4-2, 96 mm stroke.</span></li><li><b>Fully exploded</b><span>Point at any part to see its details. The “turn crankshaft” button shows the pistons moving.</span></li></ol></div></div>
     <div class="r" style="--i:1"><h2 class="hd" data-i="en_specs_h">Z24 specifications</h2><div data-i="en_specs"><table class="specs"><tr><th>Manufacturer</th><td>Zamyad (SAIPA group)</td></tr><tr><th>Engine code</th><td>Z24 · Iranian version M24 Plus</td></tr><tr><th>Versions</th><td>Petrol injection, dual-fuel (CNG), diesel</td></tr><tr><th>Layout</th><td>Inline four, SOHC, 8 valves</td></tr><tr><th>Displacement</th><td>About 2400 cc (petrol) · 2800 cc (diesel)</td></tr><tr><th>Bore × stroke</th><td>89 × 96 mm</td></tr><tr><th>Compression ratio</th><td>8.3 : 1</td></tr><tr><th>Firing order</th><td>1-3-4-2</td></tr><tr><th>Power</th><td>About 100–106 hp at 4800 rpm</td></tr><tr><th>Torque</th><td>190 Nm at 2400 rpm</td></tr><tr><th>Fuel system</th><td>Multi-point injection (MPI), 4 injectors, throttle body</td></tr><tr><th>Ignition</th><td>Ignition coil and plug wires (distributor only on older versions)</td></tr><tr><th>Camshaft drive</th><td>Timing chain</td></tr><tr><th>Materials</th><td>Cast-iron block; aluminium or cast-iron head depending on year; cast-iron exhaust manifold</td></tr><tr><th>Emissions</th><td>Euro 4 or Euro 5</td></tr></table></div><p class="specs-note" data-i="en_specs_note">The model is schematic: the layout and proportions come from the real specs, but the part shapes are simplified.</p></div>
   </div>
 </section>
@@ -111,7 +127,7 @@
   <div class="engine-copy r" data-i="en_use_b"><p>Engines, gearboxes, machine parts: instead of a flat picture, students and customers see how every part fits together and moves. Step-by-step disassembly, an exploded view, a turning crankshaft, an X-ray mode and a note on every part. Great for training sites, parts catalogues and product launches.</p></div>
   <div class="cols engine-feats"><div class="r" style="--i:0"><h3 data-i="en_f1_t">Step by step</h3><p data-i="en_f1_d">Scroll and the engine comes apart in stages, from the outside parts down to the crankshaft.</p></div><div class="r" style="--i:1"><h3 data-i="en_f2_t">Info on every part</h3><p data-i="en_f2_d">Point at a part to see its name, what it does and its specs.</p></div><div class="r" style="--i:2"><h3 data-i="en_f3_t">Built from your data</h3><p data-i="en_f3_d">Send a 3D file, drawings or photos and I’ll build an accurate model of your own product.</p></div></div>
 </section>
-<section class="band"><div class="r"><h2 class="hd" data-i="en_cta">Want one on your site?</h2><div class="cta"><a class="btn" href="https://t.me/mr_noctis" target="_blank" rel="noopener"><span data-i="sv_order">Message me on Telegram</span><i aria-hidden="true">↗</i></a></div></div></section>
+<section class="band"><div class="r"><h2 class="hd" data-i="en_cta">Want one on your site?</h2><div class="cta"><a class="btn" href="https://t.me/mr_noctis" target="_blank" rel="noopener"><span data-i="sv_order">Message me on Telegram</span><i aria-hidden="true">↗</i></a><a class="btn ghost" href="https://wa.me/447769589101" target="_blank" rel="noopener"><span data-i="svc_wa_btn">Message me on WhatsApp</span><i aria-hidden="true">↗</i></a></div></div></section>
 </main>
 <footer class="ft">
  <div class="ftin">
@@ -127,6 +143,12 @@
    <a href="blog" data-p="blog" data-i="n_blog">Blog</a>
    <a href="about" data-p="about" data-i="n_about">About</a>
    <a href="contact" data-p="contact" data-i="n_contact">Contact</a>
+  </div>
+  <div>
+   <h4 data-i="ft_svc">Services</h4>
+   <a href="website-design" data-p="website-design" data-i="s1_t">Website design</a>
+   <a href="app-development" data-p="app-development" data-i="s2_t">App development</a>
+   <a href="3d-product-visualization" data-p="3d-product-visualization" data-i="s3_t">3D product visualization</a>
   </div>
   <div>
    <h4 data-i="ft_else">Elsewhere</h4>

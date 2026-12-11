@@ -203,6 +203,9 @@
     project: { geo: function () { return geoKnot(2, 3, 0.34, 130, 9); }, side: -1, spin: [-0.14, 0.09], hero: { x: 0.60, y: 0.24, s: 0.40, a: 0.95 } },
     /* services and blog start already parked at the edge, dimmed, so they never sit over the content */
     services: { geo: geoIcosphere,          side:  1, spin: [0.12, 0.08], hero: { x: 1.00, y: 0.10, s: 0.62, a: 0.24 }, parked: true },
+    'website-design':           { geo: geoIcosphere, side: 1, spin: [0.12, 0.08], hero: { x: 1.00, y: 0.10, s: 0.62, a: 0.24 }, parked: true },
+    'app-development':          { geo: geoIcosphere, side: 1, spin: [0.12, 0.08], hero: { x: 1.00, y: 0.10, s: 0.62, a: 0.24 }, parked: true },
+    '3d-product-visualization': { geo: function () { return geoGear(18); }, side: 1, spin: [0.16, 0.11], hero: { x: 1.00, y: 0.10, s: 0.62, a: 0.24 }, parked: true },
     blog:     { geo: geoOctahedron,         side:  1, spin: [-0.12, 0.08], hero: { x: 1.00, y: 0.10, s: 0.62, a: 0.24 }, parked: true },
     post:     { geo: geoOctahedron,         side:  1, spin: [-0.12, 0.08], hero: { x: 1.00, y: 0.10, s: 0.62, a: 0.24 }, parked: true },
     /* the engine demo page: the Z24 model is the subject, the solid stays out of the way */
@@ -348,7 +351,7 @@
     if (narrow) {
       /* Dense pages have no spare space under the intro. Keep their solid out of
          the way at rest and let it fade in along its edge once the page scrolls. */
-      if (page === 'work' || page === 'project' || page === 'services' || page === 'blog' || page === 'post') {
+      if (page === 'work' || page === 'project' || (cfg && cfg.parked)) {
         return { x: 0, y: 0.1, s: 0.5, a: 0 };
       }
       var zt = zone ? zone.top : Hh * 0.6, zb = zone ? zone.bot : Hh * 0.88, zh = Math.max(130, zb - zt);

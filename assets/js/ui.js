@@ -103,20 +103,76 @@
     }
   });
 
-  /* ---------------------------------------------------------------- engine demo: frame follows the site theme */
-  function theme() { return H.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
-  function frames() {
-    $$('iframe[data-sync-theme]').forEach(function (f) {
-      if (!f._themed) {
-        f._themed = true;
-        var u = f.getAttribute('src');
-        f.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'theme=' + theme();
-        f.addEventListener('load', frames);
-      }
-      try { f.contentDocument.documentElement.setAttribute('data-theme', theme()); } catch (e) {}
+  /* ---------------------------------------------------------------- engine page: Z24 model, loaded with visible progress */
+  // Uncompressed sizes, so the bar is right whatever the server compresses. Update Z24 if z24.js changes.
+  var Z24_LIBS = [
+    { url: 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', size: 603445, ready: function () { return window.THREE; } },
+    { url: 'assets/js/z24.js', local: true, size: 35997, ready: function () { return window.NXZ24; } }
+  ];
+  var z24Load = null;
+  function loadZ24(progress) {
+    if (z24Load) { z24Load.progress = progress; return z24Load.p; }
+    var self = { progress: progress };
+    var total = 0, done = [];
+    Z24_LIBS.forEach(function (l, i) { total += l.size; done[i] = l.ready() ? l.size : 0; });
+    function report() {
+      var got = done.reduce(function (a, b) { return a + b; }, 0);
+      self.progress(Math.min(got, total), Math.max(got, total));
+    }
+    function run(code) { var sc = D.createElement('script'); sc.text = code; D.head.appendChild(sc); }
+    function one(l, i) {
+      if (l.ready()) return Promise.resolve();
+      var url = l.local ? base() + l.url : l.url;
+      return fetch(url).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        if (!r.body || !r.body.getReader || !window.TextDecoder) return r.text();
+        var rd = r.body.getReader(), dec = new TextDecoder(), out = '';
+        return (function pump() {
+          return rd.read().then(function (c) {
+            if (c.done) return out + dec.decode();
+            done[i] += c.value.length; report();
+            out += dec.decode(c.value, { stream: true });
+            return pump();
+          });
+        })();
+      }).then(function (code) { done[i] = Math.max(done[i], l.size); report(); run(code); if (!l.ready()) throw new Error('load'); });
+    }
+    report();
+    self.p = one(Z24_LIBS[0], 0).then(function () { return one(Z24_LIBS[1], 1); });
+    self.p.catch(function () { z24Load = null; });
+    z24Load = self;
+    return self.p;
+  }
+  function kb(n) {
+    var fa = H.lang === 'fa', v = Math.round(n / 1024);
+    return fa ? v.toLocaleString('fa-IR') : String(v);
+  }
+  function z24() {
+    $$('[data-z24]').forEach(function (root) {
+      if (root._z) return;
+      root._z = true;
+      var pct = root.querySelector('.z24-pct'), ring = root.querySelector('.z24-ring-p'),
+          lt = root.querySelector('.z24-lt'), by = root.querySelector('.z24-bytes');
+      var fa = function () { return H.lang === 'fa'; };
+      loadZ24(function (got, total) {
+        var p = Math.round(got / total * 100);
+        pct.textContent = fa() ? p.toLocaleString('fa-IR') + '٪' : p + '%';
+        ring.style.strokeDashoffset = String(100 - p);
+        by.textContent = fa() ? kb(got) + ' از ' + kb(total) + ' کیلوبایت' : kb(got) + ' KB of ' + kb(total) + ' KB';
+      }).then(function () {
+        lt.setAttribute('data-i', 'z_building'); lt.textContent = t('z_building');
+        // let the "building" text paint before the model blocks the main thread
+        requestAnimationFrame(function () { setTimeout(function () {
+          if (!root.isConnected) return;
+          try { root._destroy = window.NXZ24.mount(root); root.classList.add('ready'); }
+          catch (e) { root.classList.add('failed'); lt.setAttribute('data-i', 'z_error'); lt.textContent = t('z_error'); }
+        }, 30); });
+      }, function () {
+        root.classList.add('failed'); root._z = false;
+        lt.setAttribute('data-i', 'z_error'); lt.textContent = t('z_error');
+      });
     });
   }
-  if (window.MutationObserver) new MutationObserver(frames).observe(H, { attributes: true, attributeFilter: ['data-theme'] });
 
   /* ---------------------------------------------------------------- home work strip: dots so it reads as swipeable on phones */
   function siteDots() {
@@ -150,7 +206,7 @@
   }
 
   /* ---------------------------------------------------------------- (re)apply */
-  function enhance() { tick(); chips(); frames(); siteDots(); }
+  function enhance() { tick(); chips(); z24(); siteDots(); }
   enhance();
   var main = D.getElementById('main');
   if (main && window.MutationObserver) {
