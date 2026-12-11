@@ -109,7 +109,8 @@
     $$('iframe[data-sync-theme]').forEach(function (f) {
       if (!f._themed) {
         f._themed = true;
-        f.src = f.getAttribute('src').split('?')[0] + '?theme=' + theme();
+        var u = f.getAttribute('src');
+        f.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'theme=' + theme();
         f.addEventListener('load', frames);
       }
       try { f.contentDocument.documentElement.setAttribute('data-theme', theme()); } catch (e) {}

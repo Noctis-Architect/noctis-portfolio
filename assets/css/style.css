@@ -1545,3 +1545,17 @@ body[data-page="post"] .intro h1 { max-width: 22ch; font-size: clamp(34px, 4.4vw
   }
   .sites-dots button.on { width: 24px; background: var(--acc); }
 }
+
+/* ---------- engine page: stages and specs under the model ---------- */
+.engine-info-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.engine-info h2 { font-size: clamp(26px, 3vw, 38px); margin-bottom: 22px; }
+.stages { list-style: none; margin: 0; padding: 0; counter-reset: st; }
+.stages li { counter-increment: st; display: grid; grid-template-columns: 34px 1fr; gap: 2px 12px; padding: 14px 0; border-top: 1px solid var(--ln); }
+.stages li::before { content: counter(st, decimal-leading-zero); grid-row: span 2; font: 500 12px/1.9 var(--f-mono); color: var(--acc); }
+.stages b { font-weight: 600; }
+.stages span { color: var(--mu); line-height: 1.75; }
+.specs { width: 100%; border-collapse: collapse; font-size: 15px; }
+.specs th, .specs td { padding: 10px 0; border-top: 1px solid var(--ln); text-align: start; vertical-align: top; }
+.specs th { width: 38%; padding-inline-end: 16px; font-weight: 500; color: var(--mu); }
+.specs-note { margin-top: 16px; font-size: 14px; color: var(--mu); }
+@media (max-width: 860px) { .engine-info-g { grid-template-columns: 1fr; } }
