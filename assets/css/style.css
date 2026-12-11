@@ -1607,9 +1607,15 @@ body[data-page="post"] .intro h1 { max-width: 22ch; font-size: clamp(34px, 4.4vw
 @media (max-width: 720px) {
   .z24-stage { height: 74svh; border-radius: 12px; }
   .z24-rail { top: 10px; inset-inline-start: 10px; max-width: calc(100% - 20px); }
-  .z24-zoom { inset-inline-end: 10px; }
-  .z24-zoom input { height: 90px; }
-  .z24-tools { bottom: 10px; inset-inline: 10px; gap: 6px; }
+  /* phones: zoom shrinks to two small buttons in the corner, controls stay on one scrollable row */
+  .z24-zoom { top: 58px; inset-inline-end: 10px; transform: none; padding: 4px; gap: 4px; border-radius: 12px; }
+  .z24-zoom input, .z24-zval, .z24-fit { display: none; }
+  .z24-zb { width: 32px; height: 32px; }
+  .z24-tools { bottom: 10px; inset-inline: 10px; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .z24-tools::-webkit-scrollbar { display: none; }
+  .z24-tools > * { flex: none; }
+  .z24-rail button, .z24-seg button { padding: 6px 10px; }
+  .z24-tool { padding: 7px 12px; }
   .z24-under { grid-template-columns: 1fr; }
 }
 
