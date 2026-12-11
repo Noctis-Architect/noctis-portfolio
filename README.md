@@ -3,12 +3,13 @@
 Static, bilingual (EN/FA) portfolio. No build step, no dependencies.
 
 ```
-index.html  work.html  about.html  contact.html
+index.html  work.html  services.html  blog.html  about.html  contact.html
 projects/            one page per project (13)
+posts/               one page per blog post (_template.html to copy)
 assets/
   css/style.css      all styles (colours at the top, in :root)
   js/i18n.js         every string, in both languages
-  js/app.js          language + theme switch, page transitions, reveals, filter
+  js/app.js          language + theme switch, page transitions, reveals
   js/scene.js        the WebGL wireframe (hand-written, no library)
   img/               homepage screenshots for the client projects
   favicon.svg
@@ -62,3 +63,11 @@ Tunables at the top of `scene.js`:
 - `PAGES` — geometry per page, which edge it parks against (`side`: 1 right, -1 left)
   and its idle spin
 - `END` — final position, size and opacity of the solid once scrolled
+
+## Adding a blog post
+
+1. Copy `posts/_template.html` to `posts/<slug>.html`, remove the `noindex` meta tag, and
+   replace `bpN` in the `data-i` keys with the next number (`bp1`, `bp2`, ...).
+2. Add those keys (`bpN_t`, `bpN_d`, `bpN_date`, `bpN_b`) to both languages in `i18n.js`.
+3. In `blog.html`, replace the empty-state paragraph with a list of posts (newest first),
+   each linking to `posts/<slug>` with `data-p="post"`.

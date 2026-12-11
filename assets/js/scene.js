@@ -408,7 +408,18 @@
     gl.disableVertexAttribArray(LS.aA); gl.disableVertexAttribArray(LS.aB); gl.disableVertexAttribArray(LS.aC); gl.disableVertexAttribArray(LS.aO);
   }
 
-  function loop(now) { if (!running) return; requestAnimationFrame(loop); if (!lost) draw(now); }
+  /* Idle throttle: full frame rate while something is moving (scroll, pointer,
+     dive, theme or direction change), ~30fps once the page has been still for a
+     moment. The slow rotation looks the same; phones stop burning battery. */
+  var active = 0, IDLE_MS = 1500, IDLE_FRAME = 1000 / 30;
+  function poke() { active = performance.now(); }
+  function loop(now) {
+    if (!running) return;
+    requestAnimationFrame(loop);
+    if (lost) return;
+    var busy = now - active < IDLE_MS || dvDur > 0 || now < colUntil || Math.abs(mirrorT - mirror) > 0.001;
+    if (busy || now - last >= IDLE_FRAME - 2) draw(now);
+  }
 
   /* ------------------------------------------------------------------------ API */
   var Scene = {
@@ -424,7 +435,10 @@
       readColors(); resize();
       window.addEventListener('resize', resize, { passive: true });
       if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
+      window.addEventListener('scroll', poke, { passive: true });
+      window.addEventListener('resize', poke, { passive: true });
       window.addEventListener('pointermove', function (e) {
+        poke();
         if (e.pointerType === 'touch') return;
         tmx = e.clientX / window.innerWidth - 0.5; tmy = e.clientY / window.innerHeight - 0.5;
       }, { passive: true });
@@ -435,13 +449,14 @@
       t0 = last = performance.now();
       return true;
     },
-    start: function () { if (!Scene.supported || running) return; running = true; t0 = last = performance.now(); requestAnimationFrame(loop); },
+    start: function () { if (!Scene.supported || running) return; running = true; t0 = last = performance.now(); poke(); requestAnimationFrame(loop); },
     measure: measure,
     zone: function (top, bot) { zone = { top: top, bot: bot }; },
     theme: function () { colUntil = performance.now() + 1300; readColors(); },
     dir: function (rtl, instant) { mirrorT = rtl ? -1 : 1; if (instant) mirror = mirrorT; },
     /* camera flight through the wireframe: to=1 dives in (accelerating), to=0 pulls back out (decelerating) */
     dive: function (to, ms, mode) {
+      poke();
       dvFrom = dv; dvTo = to; dvT0 = performance.now(); dvDur = ms || 0;
       dvEase = mode === 'in' ? function (u) { return u * u * u; } : easeOut;
       if (!ms) { dv = to; dvDur = 0; }
@@ -459,6 +474,7 @@
       ps = 0;
       psPrev = 0;
       t0 = performance.now();
+      poke();
       measure();
     }
   };

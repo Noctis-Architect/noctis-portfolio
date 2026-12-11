@@ -69,7 +69,7 @@
       if (el.classList.contains('hd')) splitHeading(el);
     });
     $$('[data-i-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i-aria'))); });
-    if (page !== 'project') {                            // project pages carry their own title/description
+    if (page !== 'project' && page !== 'post') {         // project and blog-post pages carry their own title/description
       D.title = t('t_' + page) || D.title;
       var desc = t('d_' + page);
       [['meta[name="description"]', 'content'], ['meta[property="og:title"]', 'content'], ['meta[property="og:description"]', 'content']].forEach(function (p, n) {
@@ -338,10 +338,11 @@
 
     window.scrollTo(0, 0);
 
-    // Update primary nav and mobile nav active states
+    // Update primary nav and mobile nav active states (a project lives under Work, a post under Blog)
+    var section = page === 'project' ? 'work' : page === 'post' ? 'blog' : page;
     $$('.nv a, .mnav a').forEach(function (link) {
       var p = link.getAttribute('data-p');
-      if (p === page) {
+      if (p === section) {
         link.setAttribute('aria-current', 'page');
       } else {
         link.removeAttribute('aria-current');
@@ -350,14 +351,10 @@
     });
 
     // Update relative hrefs on header links if navigating between root and projects/
-    var isProject = page === 'project';
-    var prefix = isProject ? '../' : '';
+    var prefix = (page === 'project' || page === 'post') ? '../' : '';
     $$('.nv a, .mnav a').forEach(function (link) {
       var p = link.getAttribute('data-p');
-      if (p === 'home') link.setAttribute('href', (prefix || './'));
-      else if (p === 'work') link.setAttribute('href', prefix + 'work');
-      else if (p === 'about') link.setAttribute('href', prefix + 'about');
-      else if (p === 'contact') link.setAttribute('href', prefix + 'contact');
+      link.setAttribute('href', p === 'home' ? (prefix || './') : prefix + p);
     });
     var brand = $('.brand');
     if (brand) brand.setAttribute('href', (prefix || './'));
@@ -374,8 +371,6 @@
     // Reposition nav pill
     initNavPill(true);
 
-    // Re-bind work filters
-    initFilter();
     measure();
 
     // Prepare scroll reveals
@@ -637,20 +632,6 @@
     }
   }
 
-  /* ------------------------------------------------------------ project filter */
-  function initFilter() {
-    var chips = $$('.chips button'); if (!chips.length) return;
-    chips.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var f = b.getAttribute('data-f');
-        chips.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        $$('.rw').forEach(function (r) { r.classList.toggle('off', f !== 'all' && r.getAttribute('data-c') !== f); });
-        $$('.grp').forEach(function (g) { g.classList.toggle('off', $$('.rw:not(.off)', g).length === 0); });
-        setTimeout(measure, 750);
-      });
-    });
-  }
-
   /* ------------------------------------------------------------ boot */
   function bind() {
     $('#lg').addEventListener('click', switchLang);
@@ -690,7 +671,6 @@
     };
     if (narrow.addEventListener) narrow.addEventListener('change', onBreakpoint);
     else if (narrow.addListener) narrow.addListener(onBreakpoint);
-    initFilter();
   }
 
   function boot() {
