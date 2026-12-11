@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noctis Architect — Card</title>
+<meta name="description" content="Noctis Architect — web developer. Save my contact, see my work and résumé.">
+<meta name="theme-color" content="#0d0e11">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var d = document.documentElement;
+  try {
+    var lang = localStorage.getItem('nx-lang');
+    if (lang !== 'fa' && lang !== 'en') lang = 'fa';
+    var theme = localStorage.getItem('nx-theme');
+    if (theme !== 'light' && theme !== 'dark') {
+      theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    d.lang = lang; d.dir = lang === 'fa' ? 'rtl' : 'ltr'; d.dataset.theme = theme;
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<style>
+:root {
+  --bg: #0d0e11; --fg: #ece8df; --mu: #9d998f; --ln: #2b2c2e; --acc: #c8f23a; --oa: #0d0e11; --cd: #15161a;
+  --f-sans: "Inter", system-ui, sans-serif;
+  --f-serif: "Instrument Serif", Georgia, serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --f-fa: "Vazirmatn", "Inter", system-ui, Tahoma, sans-serif;
+  --e: cubic-bezier(.22, 1, .36, 1);
+}
+:root[data-theme="light"] {
+  --bg: #f4f4f1; --fg: #161917; --mu: #565c59; --ln: #d0d2cd; --acc: #0e5a52; --oa: #f7fbfa; --cd: #fbfbf9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+body {
+  font: 15px/1.5 var(--f-sans); min-height: 100svh;
+  background:
+    linear-gradient(var(--ln) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, var(--ln) 1px, transparent 1px) 0 0 / 48px 100%,
+    var(--bg);
+  background-attachment: fixed;
+}
+:lang(fa) body, :lang(fa) button { font-family: var(--f-fa); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 6px; }
+
+.wrap {
+  max-width: 440px; margin: 0 auto; min-height: 100svh;
+  padding: max(18px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  background: var(--bg); border-inline: 1px solid var(--ln);
+  display: flex; flex-direction: column; gap: 22px;
+}
+
+/* top bar */
+.bar { display: flex; justify-content: space-between; align-items: center; font: 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mu); }
+.bar .tg { display: flex; gap: 6px; }
+.bar button { border: 1px solid var(--ln); border-radius: 99px; padding: 7px 11px; font: inherit; letter-spacing: inherit; color: var(--fg); transition: border-color .5s ease; }
+.bar button:hover { border-color: var(--acc); }
+.lg { display: flex; padding: 3px; border: 1px solid var(--acc); border-radius: 99px; gap: 2px; }
+.bar .lg button { border: 0; padding: 7px 13px; font: 600 12px/1 var(--f-sans); letter-spacing: .02em; text-transform: none; color: var(--mu); transition: background-color .5s ease, color .5s ease; }
+.bar .lg button[lang="fa"] { font-family: var(--f-fa); font-size: 13px; }
+.bar .lg button[aria-pressed="true"] { background: var(--acc); color: var(--oa); }
+.bar .lg button:not([aria-pressed="true"]):hover { color: var(--fg); }
+
+/* identity */
+.id { text-align: center; padding: 10px 0 4px; }
+.mk { width: 84px; height: 84px; margin: 0 auto 18px; border: 1px solid var(--ln); border-radius: 50%; display: grid; place-items: center; position: relative; }
+.mk::after { content: ""; position: absolute; inset: -6px; border: 1px dashed var(--ln); border-radius: 50%; animation: spin 60s linear infinite; }
+.mk svg { width: 46px; height: 46px; color: #fff; }
+:root[data-theme="light"] .mk svg { color: var(--fg); }
+@keyframes spin { to { transform: rotate(1turn); } }
+.id h1 { font: 400 44px/1 var(--f-serif); letter-spacing: -.01em; }
+.id h1 i { color: var(--acc); }
+.id .role { margin-top: 10px; color: var(--mu); }
+:lang(fa) .id .role { font-size: 15px; }
+.st { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font: 11px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--ln); border-radius: 99px; padding: 7px 12px; }
+:lang(fa) .st { font-family: var(--f-fa); font-size: 12px; letter-spacing: 0; text-transform: none; }
+.st i { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 0 var(--acc); animation: pulse 2.8s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--acc) 55%, transparent); } 80%, 100% { box-shadow: 0 0 0 8px transparent; } }
+
+/* main actions */
+.cta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 64px; font-size: 13px; border-radius: 14px; border: 1px solid var(--ln); font-weight: 600; transition: transform .7s var(--e), border-color .6s ease, background-color .6s ease; }
+.btn:active { transform: scale(.985); transition-duration: .25s; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn.pri { flex-direction: row; gap: 9px; background: var(--acc); color: var(--oa); border-color: var(--acc); grid-column: 1 / -1; min-height: 58px; font-size: 16px; }
+.btn:not(.pri):hover { border-color: var(--acc); }
+
+/* section heads */
+.hd { display: flex; justify-content: space-between; align-items: baseline; font: 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mu); padding-bottom: 10px; border-bottom: 1px solid var(--ln); }
+:lang(fa) .hd { font-family: var(--f-fa); font-size: 12px; letter-spacing: 0; }
+.hd a { color: var(--acc); }
+
+/* link list */
+.ls { display: flex; flex-direction: column; }
+.ls a { display: grid; grid-template-columns: 38px 1fr auto; gap: 12px; align-items: center; padding: 14px 2px; border-bottom: 1px solid var(--ln); }
+.ls a:hover .ar { color: var(--acc); transform: translateX(3px); }
+:dir(rtl) .ls a:hover .ar { transform: translateX(-3px) scaleX(-1); }
+.ls .ic { width: 38px; height: 38px; border: 1px solid var(--ln); border-radius: 10px; display: grid; place-items: center; color: var(--acc); }
+.ls .ic svg { width: 18px; height: 18px; }
+.ls b { display: block; font-weight: 600; }
+.ls small { color: var(--mu); font-size: 13px; }
+.ls .ar { color: var(--mu); transition: transform .8s var(--e), color .5s ease; }
+:dir(rtl) .ls .ar { transform: scaleX(-1); }
+
+/* projects */
+.pj { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -18px; padding: 2px 18px 6px; scrollbar-width: none; }
+.pj::-webkit-scrollbar { display: none; }
+.pj a { transition: border-color .5s ease; scroll-snap-align: start; border: 1px solid var(--ln); border-radius: 14px; overflow: hidden; background: var(--cd); }
+.pj img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--ln); }
+.pj div { padding: 12px 14px 14px; }
+.pj b { display: block; font-weight: 600; }
+.pj small { color: var(--mu); font-size: 13px; }
+.pj .tag { font: 10px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; display: block; }
+
+/* socials */
+.so { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.so a { transition: border-color .5s ease, color .5s ease; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 14px 4px 11px; border: 1px solid var(--ln); border-radius: 12px; font-size: 12px; color: var(--mu); }
+.so a:hover { border-color: var(--acc); color: var(--fg); }
+.so svg { width: 20px; height: 20px; color: var(--fg); }
+
+/* foot */
+.ft { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--ln); font: 11px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mu); }
+.ft button { color: var(--fg); border: 1px solid var(--ln); border-radius: 99px; padding: 8px 12px; letter-spacing: inherit; font: inherit; }
+.ft button:hover { border-color: var(--acc); }
+:lang(fa) .ft, :lang(fa) .bar { font-family: var(--f-fa); letter-spacing: 0; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 12px; opacity: 0; background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 99px; font-size: 13px; transition: opacity .7s var(--e), translate .7s var(--e); pointer-events: none; }
+.toast.on { opacity: 1; translate: -50% 0; }
+
+/* entrance */
+.wrap > * { animation: up 1.3s var(--e) both; }
+.wrap > *:nth-child(2) { animation-delay: .08s; } .wrap > *:nth-child(3) { animation-delay: .16s; }
+.wrap > *:nth-child(4) { animation-delay: .24s; } .wrap > *:nth-child(5) { animation-delay: .32s; }
+.wrap > *:nth-child(6) { animation-delay: .4s; } .wrap > *:nth-child(7) { animation-delay: .48s; }
+@keyframes up { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } }
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+ <div class="bar">
+  <span>NOCARCH<sup>®</sup></span>
+  <div class="tg">
+   <div class="lg" id="lang" role="group" aria-label="Language / زبان"><button type="button" data-l="fa" lang="fa">فارسی</button><button type="button" data-l="en" lang="en">EN</button></div>
+   <button id="theme" type="button" aria-label="Theme">◐</button>
+  </div>
+ </div>
+
+ <section class="id">
+  <div class="mk"><svg viewBox="0 0 318 328" aria-hidden="true"><use href="#logo"/></svg></div>
+  <h1>Noctis <i>Architect</i></h1>
+  <p class="role" data-i="role">Web developer — WordPress, WooCommerce, custom plugins &amp; Telegram bots</p>
+  <span class="st"><i></i><span data-i="status">Open to new projects</span></span>
+ </section>
+
+ <section class="cta">
+  <button class="btn pri" id="vcf" type="button">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+   <span data-i="save">Save contact</span>
+  </button>
+  <a class="btn" href="tel:+989304900656">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+   <span data-i="call">Call</span>
+  </a>
+  <a class="btn" href="https://t.me/mr_noctis">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>
+   <span data-i="msg">Telegram</span>
+  </a>
+  <a class="btn" href="https://wa.me/447769589101">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.3L3 21Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2L9 9.5Z"/></svg>
+   <span>WhatsApp</span>
+  </a>
+ </section>
+
+ <section>
+  <div class="hd"><span data-i="h_go">Start here</span></div>
+  <nav class="ls">
+   <a href="work?ref=card">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+    <span><b data-i="l_work">Work samples</b><small data-i="l_work_d">12 projects — stores, sites, bots</small></span>
+    <span class="ar">→</span>
+   </a>
+   <a href="assets/resume/Sajjad-Noctis-Resume.pdf">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+    <span><b data-i="l_cv">Résumé</b><small data-i="l_cv_d">PDF, one page</small></span>
+    <span class="ar">→</span>
+   </a>
+   <a href="./?ref=card">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>
+    <span><b data-i="l_site">Full portfolio</b><small data-i="l_site_d">Services, about, blog</small></span>
+    <span class="ar">→</span>
+   </a>
+  </nav>
+ </section>
+
+ <section>
+  <div class="hd"><span data-i="h_pj">Selected work</span><a href="work?ref=card" data-i="all">All →</a></div>
+  <div class="pj" style="margin-top:14px">
+   <a href="projects/ashrafi-mobl">
+    <img src="assets/img/ashrafi-mobl-v2.jpg" alt="" loading="lazy">
+    <div><span class="tag">WooCommerce</span><b data-i="p1">Ashrafi Mobl</b><small data-i="p1d">Furniture store, custom CRM, Android app</small></div>
+   </a>
+   <a href="projects/wp-hub">
+    <img src="assets/img/wp-hub-v2.jpg" alt="" loading="lazy">
+    <div><span class="tag">WordPress</span><b data-i="p2">WP-Hub</b><small data-i="p2d">Security &amp; speed hub, live CVE tracking</small></div>
+   </a>
+   <a href="projects/viratandis">
+    <img src="assets/img/viratandis-v2.jpg" alt="" loading="lazy">
+    <div><span class="tag">WooCommerce · RTL</span><b data-i="p3">Vira Tandis</b><small data-i="p3d">Awards &amp; plaques storefront</small></div>
+   </a>
+   <a href="projects/blush-blossom">
+    <img src="assets/img/blush-blossom-v2.jpg" alt="" loading="lazy">
+    <div><span class="tag">Elementor</span><b data-i="p4">Blush Blossom</b><small data-i="p4d">UK flower shop website</small></div>
+   </a>
+  </div>
+ </section>
+
+ <section class="so">
+  <a href="https://t.me/Noctis_Architect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg><span data-i="s_ch">Channel</span></a>
+  <a href="https://instagram.com/nocarch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Instagram</a>
+  <a href="https://github.com/Noctis-Architect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.5 3.3 6.7 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg>GitHub</a>
+  <a href="mailto:emroozisajjad68@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span data-i="s_ct">Email</span></a>
+ </section>
+
+ <footer class="ft">
+  <span>© 2026 Noctis</span>
+  <button id="share" type="button" data-i="share">Share card ↗</button>
+ </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="97 96 318 328"><path fill="currentColor" fill-rule="evenodd" d="M248.0 416.6C247.2 415.9 231.9 406.2 214.0 395.2C196.1 384.1 180.7 374.5 179.9 373.8C178.4 372.6 178.8 371.3 183.7 361.2L189.1 349.8L193.5 354.8C205.3 367.9 224.1 377.8 243.2 381.1L250.0 382.2L250.0 400.1C250.0 409.9 249.9 418.0 249.7 418.0C249.6 418.0 248.8 417.4 248.0 416.6ZM262.0 400.0L262.0 382.1L266.8 381.5C285.9 378.8 305.5 368.7 318.4 355.0L323.1 350.0L326.5 357.4C328.3 361.5 330.8 366.6 331.9 368.9L334.0 372.9L298.0 395.4L262.0 417.9L262.0 400.0ZM240.5 369.4C218.6 364.8 197.6 347.7 188.1 327.0C186.3 322.8 184.2 320.2 181.1 317.9C177.4 315.3 161.6 304.3 119.9 275.4C113.1 270.7 113.0 270.3 113.0 245.0C113.0 209.4 116.9 190.9 128.9 170.6C133.8 162.3 143.2 150.2 145.5 149.3C146.7 148.9 181.0 172.2 181.0 173.5C181.0 173.7 178.6 174.6 175.8 175.5C132.2 189.6 118.9 242.9 151.0 275.0C167.9 292.0 193.7 297.9 214.3 289.6C218.1 288.0 221.3 287.0 221.4 287.2C221.8 287.8 245.1 341.1 250.4 353.7C253.2 360.4 255.7 366.0 256.0 366.0C256.3 366.0 257.5 363.4 258.8 360.2C266.9 339.6 290.8 287.5 292.0 287.7C292.8 287.8 296.2 288.8 299.5 290.1C330.9 301.7 368.4 281.1 377.0 247.4C384.7 217.3 367.8 186.7 337.3 176.0L330.1 173.4L347.7 160.7L365.3 147.9L368.7 151.2C377.4 159.5 387.7 176.8 392.6 191.3C397.1 204.6 398.0 213.0 398.0 243.4L397.9 271.5L362.2 296.3L326.5 321.2L322.0 330.3C307.9 359.5 273.0 376.2 240.5 369.4ZM140.0 349.2L113.5 332.5L113.3 312.0C113.2 300.7 113.5 290.1 113.8 288.4L114.5 285.4L145.0 306.5C174.6 327.1 175.6 327.8 178.7 333.5L181.8 339.4L175.2 352.7C171.5 360.0 168.1 366.0 167.5 365.9C167.0 365.9 154.6 358.4 140.0 349.2ZM337.2 353.5C327.2 333.4 326.5 334.7 367.3 306.4L398.0 285.1L397.8 309.2L397.5 333.3L384.4 341.4C377.2 345.9 365.5 353.2 358.3 357.8C351.1 362.3 344.9 366.0 344.4 366.0C343.9 366.0 340.7 360.4 337.2 353.5ZM254.7 335.4C253.9 333.8 249.1 323.0 244.1 311.4L234.9 290.3L240.3 279.9C250.9 259.6 261.0 259.6 271.7 279.8L277.2 290.1L271.4 303.3C268.2 310.6 263.5 321.4 260.9 327.4L256.2 338.2L254.7 335.4ZM181.1 280.4C162.9 275.5 148.0 258.7 145.0 239.8C141.2 215.1 158.8 190.3 183.8 185.1C195.2 182.7 194.7 182.5 217.8 199.2C238.7 214.3 239.0 214.6 240.4 219.5C251.1 255.5 217.4 290.2 181.1 280.4ZM307.6 280.9C294.0 277.7 280.6 266.7 274.3 253.4C269.6 243.6 268.7 225.2 272.5 217.5C275.6 211.2 313.5 184.0 319.1 184.0C334.4 184.0 351.3 193.5 360.0 207.1C383.1 243.0 349.3 290.7 307.6 280.9ZM205.5 258.6C227.3 248.4 227.3 217.6 205.5 207.4C187.2 198.8 165.0 212.8 165.0 233.0C165.0 253.2 187.1 267.2 205.5 258.6ZM330.5 258.6C357.9 245.9 348.7 205.0 318.5 205.0C288.4 205.0 279.2 245.0 306.2 258.4C313.3 261.9 323.3 262.0 330.5 258.6ZM242.0 203.1C207.9 178.4 109.2 107.5 106.3 105.6C104.5 104.4 103.0 103.1 103.0 102.7C103.0 102.2 116.4 102.0 132.8 102.2C175.5 102.8 177.5 103.6 205.5 130.9C214.3 139.5 229.3 153.9 238.8 162.9L256.1 179.3L264.3 171.4C334.5 103.9 331.9 105.9 351.7 103.0C359.6 101.9 409.0 101.6 409.0 102.8C408.9 103.2 405.0 106.2 400.2 109.6C390.8 116.2 325.6 163.0 283.0 193.8C268.4 204.3 256.3 213.0 256.0 212.9C255.7 212.9 249.4 208.5 242.0 203.1ZM111.2 173.7C103.6 164.6 104.4 148.3 112.7 139.0C119.8 131.1 121.7 130.9 129.5 136.6C133.1 139.2 136.0 141.5 136.0 141.7C136.0 141.8 132.9 145.8 129.2 150.5C125.4 155.1 120.3 162.6 117.9 167.0C113.3 175.4 112.9 175.8 111.2 173.7ZM396.6 171.3C393.8 165.4 384.6 151.8 379.5 146.2L374.9 141.1L381.5 136.5C389.2 131.0 390.9 131.0 397.4 137.1C406.4 145.3 408.7 158.1 403.4 168.8C399.9 175.7 398.9 176.1 396.6 171.3ZM220.1 129.6C206.5 116.0 204.1 113.2 205.7 112.5C237.2 99.7 275.8 99.2 302.9 111.2L308.1 113.5L291.8 129.7L275.5 146.0L270.0 143.8C262.4 140.8 249.7 140.8 242.0 143.8C239.0 145.0 236.5 146.0 236.5 146.0C236.5 146.0 229.1 138.6 220.1 129.6Z"/></symbol>
+</svg>
+
+<script>
+(function () {
+  var d = document.documentElement;
+  var T = {
+    fa: {
+      role: 'توسعه‌دهنده‌ی وب — وردپرس، ووکامرس، افزونه‌ی اختصاصی و ربات تلگرام',
+      status: 'پذیرای پروژه‌ی جدید', save: 'ذخیره‌ی مخاطب', msg: 'تلگرام', call: 'تماس',
+      h_go: 'از اینجا شروع کنید', l_work: 'نمونه‌کارها', l_work_d: '۱۲ پروژه — فروشگاه، سایت، ربات',
+      l_cv: 'رزومه', l_cv_d: 'PDF، یک صفحه', l_site: 'پورتفولیو کامل', l_site_d: 'خدمات، درباره‌ی من، بلاگ',
+      h_pj: 'چند نمونه‌کار', all: 'همه ←',
+      p1: 'اشرفی مبل', p1d: 'فروشگاه مبل، CRM اختصاصی، اپ اندروید',
+      p2: 'WP-Hub', p2d: 'مرکز امنیت و سرعت وردپرس',
+      p3: 'ویرا تندیس', p3d: 'فروشگاه تندیس و لوح',
+      p4: 'Blush Blossom', p4d: 'سایت گل‌فروشی در انگلستان',
+      s_ch: 'کانال', s_ct: 'ایمیل', share: 'اشتراک کارت ↗',
+      saved: 'فایل مخاطب آماده شد', copied: 'لینک کپی شد'
+    },
+    en: { saved: 'Contact file ready', copied: 'Link copied' }
+  };
+  var orig = {};
+  document.querySelectorAll('[data-i]').forEach(function (el) { orig[el.dataset.i] = el.innerHTML; });
+  function t(k) { var l = d.lang; return (T[l] && T[l][k]) || T.en[k] || orig[k] || k; }
+  function apply() {
+    var fa = d.lang === 'fa';
+    document.querySelectorAll('[data-i]').forEach(function (el) {
+      var k = el.dataset.i; el.innerHTML = fa && T.fa[k] ? T.fa[k] : orig[k];
+    });
+    document.querySelectorAll('#lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === d.lang); });
+  }
+  apply();
+
+  document.querySelectorAll('#lang button').forEach(function (b) { b.onclick = function () {
+    if (b.dataset.l === d.lang) return;
+    d.lang = b.dataset.l; d.dir = d.lang === 'fa' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('nx-lang', d.lang); } catch (e) {}
+    apply();
+  }; });
+  document.getElementById('theme').onclick = function () {
+    d.dataset.theme = d.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('nx-theme', d.dataset.theme); } catch (e) {}
+  };
+
+  var toastEl = document.getElementById('toast'), tid;
+  function toast(m) { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tid); tid = setTimeout(function () { toastEl.classList.remove('on'); }, 2200); }
+
+  var site = location.origin + location.pathname.replace(/card(\.html)?$/, "");
+  document.getElementById('vcf').onclick = function () {
+    var v = [
+      'BEGIN:VCARD', 'VERSION:3.0',
+      'N:Architect;Noctis;;;', 'FN:Noctis Architect',
+      'ORG:Noctis Architect', 'TITLE:Web developer',
+      'TEL;TYPE=CELL,VOICE,pref:+989304900656',
+      'item1.TEL:+447769589101',
+      'item1.X-ABLabel:WhatsApp / iMessage',
+      'EMAIL;TYPE=INTERNET:emroozisajjad68@gmail.com',
+      'URL:' + site,
+      'X-SOCIALPROFILE;TYPE=telegram:https://t.me/mr_noctis',
+      'X-SOCIALPROFILE;TYPE=github:https://github.com/Noctis-Architect',
+      'X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/nocarch',
+      'NOTE:WordPress, WooCommerce, custom plugins, Telegram bots',
+      'END:VCARD'
+    ].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([v], { type: 'text/vcard' }));
+    a.download = 'Noctis-Architect.vcf';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast(t('saved'));
+  };
+
+  document.getElementById('share').onclick = function () {
+    var url = location.origin + location.pathname.replace(/\.html$/, '');
+    if (navigator.share) { navigator.share({ title: 'Noctis Architect', url: url }).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { toast(t('copied')); }, function () {});
+  };
+})();
+</script>
+</body>
+</html>
